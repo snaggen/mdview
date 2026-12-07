@@ -18,7 +18,10 @@ LICENSE_OVERRIDES = {
     "apply": "Unlicense",
     "cosmic-config": "MPL-2.0",
     "cosmic-config-derive": "MPL-2.0",
-    "cosmic-settings-daemon": "MPL-2.0",
+    "cosmic-launch": "MPL-2.0",
+    # Lives in the GPL-3.0 cosmic-settings-daemon repository, but its sources are
+    # marked MPL-2.0 (SPDX header in src/lib.rs).
+    "cosmic-settings-config": "MPL-2.0",
     "cosmic-theme": "MPL-2.0",
     "dnd": "MIT",
     "iced_accessibility": "MIT",

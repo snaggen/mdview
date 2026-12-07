@@ -27,9 +27,11 @@ url = "2"
 git = "https://github.com/pop-os/cosmic-syntax-theme.git"
 rev = "b1e1eb0234568911e59888f092dfc779c609b499"
 
+# Tracks the default branch under the same URL that cosmic-settings-daemon uses for
+# cosmic-config: a `rev` or another spelling of the URL makes Cargo see a second source
+# of the same crates, which `cargo vendor` refuses. Cargo.lock pins the commit.
 [dependencies.libcosmic]
-git = "https://github.com/pop-os/libcosmic.git"
-rev = "93eb5d71aa748795465b2ec2e8f3f2f845c967ae"
+git = "https://github.com/pop-os/libcosmic"
 default-features = false
 features = [
     "about",
