@@ -7,7 +7,7 @@ use cosmic::app::{Core, Task, context_drawer};
 use cosmic::dialog::file_chooser::{self, FileFilter};
 use cosmic::iced::keyboard::{Key, Modifiers};
 use cosmic::iced::widget::text_editor;
-use cosmic::iced::{Alignment, Color, Event, Length, Subscription, event, keyboard};
+use cosmic::iced::{Alignment, Color, Event, Length, Padding, Subscription, event, keyboard};
 use cosmic::widget::about::About;
 use cosmic::widget::{
     self, button, icon, markdown, segmented_button, segmented_control, settings, tooltip,
@@ -16,6 +16,7 @@ use cosmic::{Application, ApplicationExt, Element, action, theme};
 
 use crate::config::{self, Config};
 use crate::document::{self, CodeBlock, Document};
+use crate::drag_select::DragSelect;
 use crate::fl;
 use crate::highlight::{self, SourceHighlighter, SyntaxTheme, ThemeKey};
 use crate::link::{self, Link};
@@ -605,16 +606,17 @@ impl App {
     /// selected and copied.
     fn source<'a>(&'a self, doc: &'a Document) -> Element<'a, Message> {
         let spacing = theme::active().cosmic().spacing;
-        text_editor(&doc.source)
+        let padding = Padding::from([spacing.space_m, spacing.space_l]);
+        let editor = text_editor(&doc.source)
             .on_action(Message::SourceAction)
             .highlight_with::<SourceHighlighter>(self.theme_key(), highlight::source_format)
             .font(cosmic::font::mono())
-            .padding([spacing.space_m, spacing.space_l])
+            .padding(padding)
             .height(Length::Fill)
             .class(theme::iced::TextEditor::Custom(Box::new(
                 style::source_editor,
-            )))
-            .into()
+            )));
+        DragSelect::new(editor, padding, Message::SourceAction).into()
     }
 
     /// Opens a clicked link: Markdown files in this window, everything else with the

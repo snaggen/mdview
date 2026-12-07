@@ -3,6 +3,7 @@
 mod app;
 mod config;
 mod document;
+mod drag_select;
 mod highlight;
 mod link;
 mod localize;
